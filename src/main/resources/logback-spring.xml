@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <!-- 
+      TRIỆT TIÊU BẪY STDIO POLLUTION:
+      StdioClientTransport sử dụng luồng Standard Output (stdout) và Standard Input (stdin)
+      để trao đổi các gói tin JSON-RPC giữa Spring Boot và MCP Servers.
+      
+      Nếu bất kỳ log nào (từ Spring Boot, Hibernate, 3rd party libraries) bị ghi vào System.out, 
+      nó sẽ phá hỏng định dạng khung JSON-RPC (JSON parsing failure) và gây timeout / treo tiến trình.
+      
+      Cấu hình appender Console bên dưới ép toàn bộ log xuất ra System.err thay vì System.out.
+    -->
+    <appender name="STDERR_CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <target>System.err</target>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <!-- Logging mức độ chi tiết cho Spring Boot, Hibernate, MCP SDK -->
+    <logger name="org.springframework" level="INFO"/>
+    <logger name="org.hibernate" level="INFO"/>
+    <logger name="io.modelcontextprotocol" level="INFO"/>
+    <logger name="com.example.ex1" level="INFO"/>
+
+    <root level="INFO">
+        <appender-ref ref="STDERR_CONSOLE"/>
+    </root>
+</configuration>

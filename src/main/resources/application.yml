@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: rikkei-express-mcp-client
+  main:
+    # Tắt hoàn toàn banner của Spring Boot để không làm ô nhiễm luồng stdout (Stdio Pollution)
+    banner-mode: "off"
+
+# Cấu hình kết nối tới các MCP Server của RikkeiExpress
+mcp:
+  server:
+    postgres:
+      connection-string: "postgresql://localhost:5432/rikkei_logistics_db"
+    filesystem:
+      path: "C:/data/logistics/"
+  client:
+    request-timeout-seconds: 15
+
+logging:
+  config: classpath:logback-spring.xml
